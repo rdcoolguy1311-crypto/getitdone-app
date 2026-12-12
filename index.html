@@ -1037,6 +1037,80 @@ textarea.field { resize: vertical; min-height: 100px; }
   .reward-grid { grid-template-columns: 1fr; }
   .form-row { flex-direction: column; }
 }
+/* JOURNAL UPLOAD BOX */
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 190px;
+
+  padding: 25px 15px;
+  margin-top: 18px;
+
+  box-sizing: border-box;
+
+  background: #f8f7ff;
+  border: 2px dashed #a99af5;
+  border-radius: 16px;
+
+  text-align: center;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.upload-area:hover {
+  background: #f0edff;
+  border-color: #7655ed;
+}
+
+.upload-icon {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.upload-area strong {
+  font-size: 14px;
+  color: #252044;
+}
+
+.upload-area p {
+  font-size: 12px;
+  color: #77738d;
+  margin: 8px 0 15px;
+}
+
+.upload-button {
+  display: inline-block;
+  padding: 10px 22px;
+
+  background: #7655ed;
+  color: white;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  border-radius: 9px;
+}
+
+.upload-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+.journal-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  margin: 18px auto 0;
+  border-radius: 12px;
+}
 </style>
 </head>
 
@@ -1294,25 +1368,40 @@ textarea.field { resize: vertical; min-height: 100px; }
           </div>
         </div>
 
-        <div class="card">
-          <h3 class="card-title">Upload your work</h3>
-          <div class="card-subtitle">Choose an image of your notes or completed work.</div>
+    <div class="card">
+  <h3 class="card-title">Upload your work</h3>
+  <div class="card-subtitle">
+    Choose an image of your notes or completed work.
+  </div>
 
-          <label class="upload-area" for="journalFile">
-            <div class="upload-icon">📁</div>
-            <strong style="font-size:13px">Upload a journal image</strong>
-            <p>Choose an image from your device.</p>
-          </label>
+  <label class="upload-area" for="journalFile">
+    <div class="upload-icon">📁</div>
 
-          <input type="file" id="journalFile" accept="image/*" hidden onchange="previewJournal(event)">
+    <strong>Upload a journal image</strong>
 
-          <img id="journalPreview" class="journal-preview hidden" alt="Journal preview">
+    <p>Click to browse images from your device</p>
 
-          <p style="font-size:10px;color:var(--muted);margin-top:12px">
-            Demo version: images are previewed locally and are not uploaded to a cloud account.
-          </p>
-        </div>
-      </div>
+    <span class="upload-button">Choose Image</span>
+  </label>
+
+  <input
+    type="file"
+    id="journalFile"
+    accept="image/*"
+    hidden
+    onchange="previewJournal(event)"
+  >
+
+  <img
+    id="journalPreview"
+    class="journal-preview hidden"
+    alt="Journal preview"
+  >
+
+  <p class="upload-note">
+    Images are previewed locally on your device.
+  </p>
+</div>
 
       <div class="card" style="margin-top:18px">
         <h3 class="card-title">Your latest reflection</h3>
