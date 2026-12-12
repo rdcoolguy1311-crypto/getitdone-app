@@ -194,33 +194,50 @@ button {
   display: flex;
 }
 
+
 .sidebar {
   width: 235px;
   flex-shrink: 0;
   background: var(--navy);
   color: white;
-  padding: 24px 15px;
+  padding: 20px 12px;
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
 }
 
 .sidebar .brand {
-  padding: 0 7px 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 65px;
+  padding: 10px 12px;
+  margin-bottom: 25px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .sidebar .logo {
-  width: 38px;
-  height: 38px;
-  font-size: 20px;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 9px;
 }
 
 .sidebar .brand h1 {
   font-size: 18px;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .sidebar .brand p {
   color: #aaa6c9;
+  margin: 3px 0 0;
 }
+
 
 .nav-label {
   font-size: 9px;
@@ -1022,7 +1039,10 @@ textarea.field { resize: vertical; min-height: 100px; }
 <div id="app" class="app-layout hidden">
 
   <aside class="sidebar" id="sidebar">
-    <div class="logo">GetIt<span>Done</span></div>
+ <div class="logo">
+  <img src="/IMG_7159.jpeg" alt="GetItDone Logo">
+  <span>GetItDone</span>
+</div>
 
     <div id="studentNav">
       <div class="nav-label">STUDENT SPACE</div>
