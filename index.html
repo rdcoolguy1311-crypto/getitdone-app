@@ -1,648 +1,2064 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="apple-touch-icon" href="/IMG_7159.jpeg">
-<meta name="apple-mobile-web-app-title" content="GetItDone">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GID</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152f">
+<title>GetItDone</title>
+
 <style>
 :root {
-  --navy: #171936;
-  --purple: #7565ed;
-  --light-purple: #eeeaff;
+  --navy: #17152f;
+  --purple: #7957f5;
+  --electric: #9b75ff;
+  --pale: #f0ebff;
   --bg: #f7f7fc;
-  --text: #20213c;
-  --muted: #888ba5;
-  --white: #ffffff;
-  --green: #35b98a;
-  --border: #eaeaf3;
+  --ink: #24213e;
+  --muted: #85839d;
+  --line: #eae8f2;
+  --white: #fff;
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text);
   background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 }
-button, input { font: inherit; }
-button { cursor: pointer; }
-.app { min-height: 100vh; display: flex; }
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN */
+
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 85% 15%, #e8ddff 0, transparent 30%), var(--bg);
+}
+
+.login-card {
+  width: min(480px, 100%);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 34px;
+  box-shadow: 0 18px 60px #21164b12;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--purple), var(--electric));
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.brand h1 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.login h2 {
+  font-size: 27px;
+  letter-spacing: -.8px;
+  margin: 34px 0 8px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.role {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px 12px;
+  text-align: left;
+}
+
+.role:hover,
+.role.selected {
+  border-color: var(--purple);
+  background: #faf8ff;
+  box-shadow: 0 0 0 3px #7957f51a;
+}
+
+.role .emoji {
+  font-size: 27px;
+}
+
+.role strong {
+  display: block;
+  margin: 12px 0 5px;
+}
+
+.role small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  background: white;
+  color: var(--ink);
+}
+
+.primary {
+  background: var(--purple);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.primary:hover {
+  background: #6845e8;
+}
+
+.wide {
+  width: 100%;
+}
+
+.fine {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 17px;
+}
+
+/* MAIN APP */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+}
+
 .sidebar {
-  width: 238px; background: var(--navy); color: white;
-  padding: 27px 17px; display: flex; flex-direction: column;
+  width: 235px;
+  flex-shrink: 0;
+  background: var(--navy);
+  color: white;
+  padding: 24px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .brand {
+  padding: 0 7px 30px;
+}
+
+.sidebar .logo {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+
+.sidebar .brand h1 {
+  font-size: 18px;
+}
+
+.sidebar .brand p {
+  color: #aaa6c9;
+}
+
+.nav-label {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  color: #8e89b2;
+  padding: 10px 12px;
+}
+
+.nav {
+  display: grid;
+  gap: 5px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px;
+  background: transparent;
+  color: #c5c1dc;
+  text-align: left;
+  font-size: 12px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #302b55;
+  color: white;
+}
+
+.nav-btn.active {
+  box-shadow: inset 3px 0 var(--electric);
+}
+
+.nav-icon {
+  width: 19px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.side-bottom {
+  margin-top: auto;
+  background: #262242;
+  border-radius: 13px;
+  padding: 14px;
+  font-size: 11px;
+  color: #c5c1dc;
+  line-height: 1.6;
+}
+
+.side-bottom strong {
+  color: white;
+  font-size: 12px;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 34px 45px;
+  max-width: 1500px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.topbar h2 {
+  font-size: 24px;
+  letter-spacing: -.7px;
+  margin: 0;
+}
+
+.topbar p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date {
+  font-size: 11px;
+  color: var(--muted);
+  background: white;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+
+.user-chip {
+  background: var(--navy);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 11px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  border-radius: 18px;
+  padding: 26px 28px;
+  background: linear-gradient(115deg, #262044, #49377e 68%, #7658ed);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 19px;
+  overflow: hidden;
+}
+
+.hero h3 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.hero p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #ded8f5;
+  max-width: 440px;
+  margin: 0;
+}
+
+.hero button {
+  margin-top: 16px;
+  background: white;
+  color: #503b9c;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.hero-icon {
+  font-size: 57px;
+}<style>
+/* Additional layout and page styling */
+
+.hidden { display: none !important; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+.primary-btn {
+  background: var(--purple);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: var(--electric);
+  transform: translateY(-1px);
+}
+
+.secondary-btn {
+  background: var(--pale);
+  color: var(--purple);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.page {
+  display: none;
+  animation: fadeIn .25s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: var(--navy);
+  color: white;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
   flex-shrink: 0;
 }
-.brand { display:flex; align-items:center; gap:11px; padding:0 8px 35px; }
+
 .logo {
-  width:39px;height:39px;border-radius:13px;
-  display:grid;place-items:center;background:var(--purple);
-  font-size:21px;font-weight:800;color:white;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -.8px;
+  padding: 5px 10px 30px;
 }
-.brand h2 { margin:0;font-size:19px;letter-spacing:-.5px; }
-.brand small { color:#b9b8d6;font-size:11px; }
-.nav-label { font-size:10px;letter-spacing:1.7px;color:#8586ac;padding:0 12px;margin:12px 0; }
+
+.logo span { color: var(--electric); }
+
+.nav-label {
+  color: #aaa5c9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 15px 10px 8px;
+}
+
 .nav-btn {
-  width:100%;display:flex;align-items:center;gap:12px;
-  border:0;background:transparent;color:#b9bad5;
-  padding:13px 12px;border-radius:11px;text-align:left;
-  margin-bottom:5px;font-size:13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 12px;
+  margin: 3px 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #d5d1e8;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
 }
-.nav-btn.active,.nav-btn:hover { background:#302e59;color:white; }
-.nav-btn.active { box-shadow:inset 3px 0 var(--purple); }
-.nav-icon { width:20px;text-align:center;font-size:17px; }
-.sidebar-bottom { margin-top:auto; }
-.mini-card { background:#262747;border-radius:14px;padding:15px;margin-top:18px; }
-.mini-card p { font-size:12px;color:#c5c5dd;line-height:1.6; }
-.mini-card button { width:100%;background:var(--purple);color:white;border:0;border-radius:8px;padding:10px;font-size:12px; }
-.main { flex:1;min-width:0;padding:29px 34px 50px; }
-.topbar { display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px; }
-.greeting h1 { margin:0;font-size:25px;letter-spacing:-.8px; }
-.greeting p { margin:7px 0 0;font-size:13px;color:var(--muted); }
-.top-actions { display:flex;align-items:center;gap:10px; }
-.date-pill,.parent-toggle {
-  border:1px solid var(--border);background:white;border-radius:10px;
-  padding:10px 13px;font-size:12px;color:var(--text);
+
+.nav-btn:hover, .nav-btn.active {
+  background: #302a55;
+  color: white;
 }
-.parent-toggle { background:var(--navy);color:white;border-color:var(--navy); }
-.hero {
-  background:linear-gradient(115deg,#262348,#494078 70%,#6d5de0);
-  border-radius:19px;color:white;padding:27px 29px;
-  display:flex;justify-content:space-between;align-items:center;gap:20px;
-  overflow:hidden;position:relative;margin-bottom:23px;
+
+.nav-btn.active { box-shadow: inset 3px 0 var(--electric); }
+
+.nav-icon { font-size: 18px; width: 23px; }
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
 }
-.hero:after {
-  content:"";position:absolute;width:210px;height:210px;border-radius:50%;
-  border:35px solid #ffffff0b;right:70px;top:-100px;pointer-events:none;
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid #393454;
 }
-.hero h2 { margin:0 0 9px;font-size:22px;letter-spacing:-.5px; }
-.hero p { color:#d2d0e8;font-size:12px;line-height:1.7;margin:0;max-width:370px; }
-.hero button { margin-top:17px;background:white;color:#423779;border:0;border-radius:9px;padding:11px 15px;font-weight:700;font-size:12px; }
-.hero-emoji { font-size:63px;z-index:1; }
-.stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:25px; }
-.stat { background:white;border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0; }
-.stat-head { display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted); }
-.stat-icon { background:var(--light-purple);border-radius:9px;padding:9px;font-size:17px; }
-.stat-number { font-size:27px;font-weight:750;margin:14px 0 6px;letter-spacing:-.8px; }
-.stat-note { font-size:11px;color:var(--muted); }
-.green { color:var(--green); }
-.layout { display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:20px; }
-.panel { background:white;border:1px solid var(--border);border-radius:15px;padding:21px;min-width:0;margin-bottom:20px; }
-.panel-head { display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px; }
-.panel-head h3 { margin:0;font-size:15px; }
-.panel-head button,.text-button { background:transparent;border:0;color:var(--purple);font-size:12px;font-weight:650; }
-.task { display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0f0f7; }
-.task:last-child { border-bottom:0; }
-.task-check { width:19px;height:19px;accent-color:var(--purple);flex-shrink:0; }
-.task-info { flex:1;min-width:0; }
-.task-title { font-size:12px;font-weight:650;overflow-wrap:anywhere; }
-.task.done .task-title { text-decoration:line-through;color:#a1a2b4; }
-.task-meta { font-size:10px;color:var(--muted);margin-top:6px; }
-.tag { padding:5px 7px;border-radius:6px;font-size:9px;white-space:nowrap;background:#eeeaff;color:#6a59d9; }
-.tag.high { background:#fff0ed;color:#df7867; }
-.tag.low { background:#e7f8f0;color:#239b71; }
-.add-task { display:flex;gap:8px;margin-top:15px; }
-.add-task input { flex:1;min-width:0;padding:11px;border:1px solid var(--border);border-radius:9px;font-size:12px; }
-.primary { background:var(--purple);color:white;border:0;border-radius:9px;padding:11px 14px;font-size:12px;font-weight:650; }
-.timer-panel { text-align:center; }
-.timer-panel .panel-head { text-align:left; }
-.timer-circle {
-  width:175px;height:175px;border-radius:50%;border:8px solid #eeebff;
-  border-top-color:var(--purple);display:flex;align-items:center;
-  justify-content:center;flex-direction:column;margin:16px auto 20px;
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--electric);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: white;
 }
-.timer-time { font-size:36px;font-weight:750;letter-spacing:-1px; }
-.timer-label { color:var(--muted);font-size:11px;margin-top:5px; }
-.timer-controls { display:flex;justify-content:center;gap:8px; }
-.timer-controls button { border-radius:9px;padding:11px 16px;font-size:12px; }
-.timer-start { background:var(--purple);color:white;border:0; }
-.timer-reset { background:white;border:1px solid var(--border);color:var(--text); }
-.timer-caption { color:var(--muted);font-size:11px;line-height:1.6;margin:15px 0 0; }
-.progress-row { display:flex;justify-content:space-between;font-size:11px;margin:15px 0 9px; }
-.track { height:7px;border-radius:10px;background:#efeff7;overflow:hidden; }
-.fill { height:100%;background:var(--purple);border-radius:10px;transition:width .2s; }
-.week { display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:19px; }
-.day { text-align:center;font-size:10px;color:var(--muted); }
-.day span { width:29px;height:29px;border-radius:9px;display:grid;place-items:center;margin:8px auto 0;background:#f4f3fc;color:var(--text); }
-.day.today span { background:var(--purple);color:white; }
-.upload-box { border:1.5px dashed #d8d2fb;border-radius:12px;padding:21px 12px;text-align:center;background:#fbfaff; }
-.upload-box .upload-icon { font-size:28px; }
-.upload-box p { color:var(--muted);font-size:11px;line-height:1.6; }
-.upload-box button { background:var(--light-purple);color:#6553d2;border:0;border-radius:8px;padding:10px 13px;font-size:11px;font-weight:650; }
-#journalPreview { max-width:100%;max-height:180px;object-fit:contain;margin-top:12px;border-radius:8px; }
-.journal-entry { font-size:11px;line-height:1.7;color:var(--muted);overflow-wrap:anywhere;margin-top:10px; }
-.hidden { display:none!important; }
-.parent-note { font-size:12px;line-height:1.8;color:var(--muted); }
-.focus-banner { background:#fff7e6;color:#956b1c;border-radius:10px;padding:12px;font-size:12px;line-height:1.6;margin-bottom:18px; }
-.empty { color:var(--muted);font-size:12px;padding:15px 0; }
-.footer { text-align:center;color:#a1a2b4;font-size:10px;margin-top:10px; }
-@media(max-width:850px) {
- .sidebar{width:190px}.main{padding:23px 20px}.layout{grid-template-columns:1fr}
- .hero-emoji{font-size:48px}
+
+.profile-name { font-size: 13px; font-weight: 700; }
+.profile-role { font-size: 11px; color: #aaa5c9; margin-top: 3px; }
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  background: var(--bg);
 }
-@media(max-width:600px) {
- .app{display:block}.sidebar{width:100%;padding:13px 14px;display:block}
- .brand{padding:0 5px 12px}.brand small{display:none}
- .sidebar .nav-label,.sidebar-bottom{display:none}
- .sidebar nav{display:flex;overflow-x:auto;gap:5px}
- .nav-btn{width:auto;white-space:nowrap;margin:0;padding:10px;font-size:11px;gap:6px}
- .nav-icon{font-size:14px;width:auto}
- .main{padding:20px 14px 35px}
- .topbar{align-items:flex-start;flex-wrap:wrap;margin-bottom:20px}
- .greeting h1{font-size:22px}.date-pill{display:none}
- .hero{padding:22px 19px}.hero h2{font-size:19px}.hero-emoji{font-size:39px}
- .stats{gap:8px}.stat{padding:12px 10px}.stat-head{font-size:10px}.stat-icon{padding:6px}
- .stat-number{font-size:22px}.stat-note{font-size:9px}
- .panel{padding:16px}.layout{gap:5px}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.page-heading { font-size: 25px; font-weight: 850; color: var(--ink); }
+.page-subheading { color: var(--muted); font-size: 13px; margin-top: 5px; }
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+
+.date-label {
+  color: var(--muted);
+  font-size: 13px;
+  background: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(30, 20, 70, .035);
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.card-subtitle {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 19px;
+}
+
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--pale);
+  border-radius: 11px;
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+
+.stat-number { font-size: 26px; font-weight: 850; color: var(--ink); }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.task-item:last-child { border-bottom: none; }
+
+.task-check {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--purple);
+  flex-shrink: 0;
+}
+
+.task-details { flex: 1; min-width: 0; }
+.task-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+.task-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.task-item.completed .task-name {
+  text-decoration: line-through;
+  color: #aaa7b8;
+}
+
+.priority {
+  font-size: 10px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.priority.high { background: #fff0f0; color: #d65b65; }
+.priority.medium { background: #fff5e5; color: #c68a30; }
+.priority.low { background: #eaf8f0; color: #459b6b; }
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 20px;
+  background: #eeeaf7;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--electric));
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin: 13px 0 8px;
+}
+
+.progress-row strong { color: var(--ink); }
+.progress-row span { color: var(--muted); }
+
+.empty-state {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty-icon { font-size: 30px; margin-bottom: 10px; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-header h3 { font-size: 17px; color: var(--ink); }
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.field {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  outline: none;
+  background: white;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.field:focus { border-color: var(--purple); }
+
+textarea.field { resize: vertical; min-height: 100px; }
+
+.task-list { margin-top: 12px; }
+
+.timer-card {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 35px 25px;
+}
+
+.timer-mode {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: var(--pale);
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.timer-display {
+  font-size: clamp(55px, 10vw, 85px);
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -3px;
+  margin: 10px 0 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.timer-settings {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.timer-settings button {
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: #f3f1f9;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.timer-settings button.selected {
+  background: var(--purple);
+  color: white;
+}
+
+.upload-area {
+  border: 2px dashed #d9d1f4;
+  background: #faf9ff;
+  border-radius: 15px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-area:hover { border-color: var(--purple); }
+
+.upload-icon { font-size: 32px; margin-bottom: 10px; }
+.upload-area p { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.journal-preview {
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.reward-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.reward-card {
+  text-align: center;
+  padding: 22px 15px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+
+.reward-icon { font-size: 35px; margin-bottom: 12px; }
+.reward-name { font-size: 14px; font-weight: 800; }
+.reward-description { color: var(--muted); font-size: 11px; margin: 6px 0 13px; }
+.reward-status { font-size: 11px; color: var(--purple); font-weight: 800; }
+
+.parent-banner {
+  background: linear-gradient(120deg, #242044, #5741a0);
+  color: white;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.parent-banner h2 { font-size: 21px; margin-bottom: 7px; }
+.parent-banner p { color: #d7d1f2; font-size: 13px; }
+
+.chart-placeholder {
+  height: 180px;
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  gap: 12px;
+  padding: 15px 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.chart-bar {
+  flex: 1;
+  max-width: 42px;
+  background: linear-gradient(180deg, var(--electric), var(--purple));
+  border-radius: 8px 8px 0 0;
+  min-height: 8px;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-around;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 9px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting-row:last-child { border-bottom: none; }
+.setting-name { font-size: 13px; font-weight: 700; }
+.setting-description { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.toggle {
+  width: 43px;
+  height: 24px;
+  appearance: none;
+  background: #d9d6e5;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: .2s;
+}
+
+.toggle::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: .2s;
+}
+
+.toggle:checked { background: var(--purple); }
+.toggle:checked::after { transform: translateX(19px); }
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #17152f, #38276e);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 38px;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.login-logo {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.login-logo span { color: var(--purple); }
+
+.login-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.role-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  text-align: left;
+}
+
+.role-option:hover {
+  border-color: var(--purple);
+  background: #faf9ff;
+}
+
+.role-option .role-emoji { font-size: 25px; }
+.role-option strong { display: block; font-size: 14px; color: var(--ink); }
+.role-option small { color: var(--muted); font-size: 11px; }
+
+.mobile-menu {
+  display: none;
+  background: var(--pale);
+  color: var(--purple);
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 18px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--navy);
+  color: white;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+  z-index: 1000;
+  display: none;
+}
+
+@media (max-width: 950px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .content-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: left .25s;
+  }
+
+  .sidebar.open { left: 0; }
+  .main-content { padding: 20px 15px; }
+  .mobile-menu { display: block; }
+  .topbar { align-items: flex-start; }
+  .date-label { display: none; }
+  .reward-grid { grid-template-columns: repeat(2, 1fr); }
+  .login-card { padding: 28px 20px; }
+}
+
+@media (max-width: 420px) {
+  .stats-grid { gap: 9px; }
+  .stat-card { padding: 14px; }
+  .stat-number { font-size: 22px; }
+  .reward-grid { grid-template-columns: 1fr; }
+  .form-row { flex-direction: column; }
 }
 </style>
 </head>
+
 <body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="logo">G</div>
-      <div><h2>GetItDone</h2><small>Focus. Learn. Achieve.</small></div>
+
+<!-- LOGIN / ROLE SELECTION -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">GetIt<span>Done</span></div>
+    <p>Build better habits. Stay focused. Get things done.</p>
+
+    <h3 style="margin-bottom:15px;color:var(--ink)">Choose how you want to continue</h3>
+
+    <button class="role-option" onclick="enterApp('student')">
+      <span class="role-emoji">🎓</span>
+      <span>
+        <strong>I'm a Student</strong>
+        <small>Manage tasks, focus sessions and journals</small>
+      </span>
+    </button>
+
+    <button class="role-option" onclick="enterApp('parent')">
+      <span class="role-emoji">👨‍👩‍👧</span>
+      <span>
+        <strong>I'm a Parent</strong>
+        <small>View progress and manage settings</small>
+      </span>
+    </button>
+
+    <p style="font-size:10px;margin:20px 0 0">
+      Demo version: role selection is not secure account authentication.
+    </p>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="app" class="app-layout hidden">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">GetIt<span>Done</span></div>
+
+    <div id="studentNav">
+      <div class="nav-label">STUDENT SPACE</div>
+
+      <button class="nav-btn active" onclick="showPage('home',this)">
+        <span class="nav-icon">⌂</span> Home
+      </button>
+
+      <button class="nav-btn" onclick="showPage('tasks',this)">
+        <span class="nav-icon">✓</span> My Tasks
+      </button>
+
+      <button class="nav-btn" onclick="showPage('focus',this)">
+        <span class="nav-icon">◷</span> Focus Timer
+      </button>
+
+      <button class="nav-btn" onclick="showPage('journal',this)">
+        <span class="nav-icon">▤</span> My Journal
+      </button>
+
+      <button class="nav-btn" onclick="showPage('rewards',this)">
+        <span class="nav-icon">✦</span> Rewards
+      </button>
     </div>
-    <div class="nav-label">WORKSPACE</div>
-    <nav>
-      <button class="nav-btn active" data-view="student"><span class="nav-icon">⌂</span>Dashboard</button>
-      <button class="nav-btn" data-view="tasks"><span class="nav-icon">✓</span>My tasks</button>
-      <button class="nav-btn" data-view="focus"><span class="nav-icon">◷</span>Focus room</button>
-      <button class="nav-btn" data-view="journal"><span class="nav-icon">▤</span>My journal</button>
-      <button class="nav-btn" data-view="parent"><span class="nav-icon">♙</span>Parent view</button>
-      <button class="nav-btn" data-view="tutor">
-  <span class="nav-icon">✦</span>
-  AI Study Tutor
-</button>
-    </nav>
+
+    <div id="parentNav" class="hidden">
+      <div class="nav-label">PARENT SPACE</div>
+
+      <button class="nav-btn active" onclick="showPage('parentHome',this)">
+        <span class="nav-icon">⌂</span> Overview
+      </button>
+
+      <button class="nav-btn" onclick="showPage('analytics',this)">
+        <span class="nav-icon">▥</span> Analytics
+      </button>
+
+      <button class="nav-btn" onclick="showPage('studentJournal',this)">
+        <span class="nav-icon">▤</span> Student Journal
+      </button>
+
+      <button class="nav-btn" onclick="showPage('controls',this)">
+        <span class="nav-icon">⚙</span> Controls
+      </button>
+    </div>
+
     <div class="sidebar-bottom">
-      <div class="nav-label">YOUR GOAL</div>
-      <div class="mini-card">
-        <strong style="font-size:13px">Small steps count.</strong>
-        <p>Every focused session brings you closer to your goals.</p>
-        <button id="sideFocus">Start focusing →</button>
+      <button class="nav-btn" onclick="switchRole()">
+        <span class="nav-icon">⇄</span> Switch Role
+      </button>
+
+      <div class="profile-card">
+        <div class="avatar" id="profileAvatar">S</div>
+        <div>
+          <div class="profile-name" id="profileName">Student</div>
+          <div class="profile-role" id="profileRole">Student account</div>
+        </div>
       </div>
     </div>
   </aside>
 
-  <main class="main">
-    <header class="topbar">
-      <div class="greeting">
-        <h1 id="greeting">Good afternoon! 👋</h1>
-        <p>Let's make today productive, one task at a time.</p>
-      </div>
-      <div class="top-actions">
-        <div class="date-pill" id="dateText"></div>
-        <button class="parent-toggle" id="parentToggle">Parent view ↗</button>
-      </div>
-    </header>
+  <main class="main-content">
 
-    <div id="focusBanner" class="focus-banner hidden">
-      ⚠️ One distraction detected. Stay focused! Switching tabs can be detected, but this prototype cannot lock other apps or prevent you from leaving.
-    </div>
-
-    <section class="hero">
-      <div>
-        <h2 id="heroTitle">Your goals. Your pace.</h2>
-        <p id="heroText">Big assignments become easier when you break them into small, manageable steps. Let's get started.</p>
-        <button id="heroButton">Start a focus session →</button>
-      </div>
-      <div class="hero-emoji">🎯</div>
-    </section>
-
-    <section class="stats">
-      <div class="stat">
-        <div class="stat-head">Tasks completed <span class="stat-icon">✓</span></div>
-        <div class="stat-number" id="completedStat">0</div>
-        <div class="stat-note">Keep up the momentum</div>
-      </div>
-      <div class="stat">
-        <div class="stat-head">Focus minutes <span class="stat-icon">◷</span></div>
-        <div class="stat-number" id="minutesStat">0</div>
-        <div class="stat-note">Time spent concentrating</div>
-      </div>
-      <div class="stat">
-        <div class="stat-head">Tasks remaining <span class="stat-icon">▤</span></div>
-        <div class="stat-number" id="remainingStat">0</div>
-        <div class="stat-note">One step at a time</div>
-      </div>
-    </section>
-
-    <div class="layout">
-      <div>
-        <section class="panel" id="tasksPanel">
-          <div class="panel-head">
-            <h3>Today's tasks</h3>
-            <button id="showAllTasks">View all →</button>
-          </div>
-          <div id="taskList"></div>
-          <form id="addTaskForm" class="add-task">
-            <input id="taskInput" placeholder="Add a task..." maxlength="100" required>
-            <button class="primary" type="submit">+ Add</button>
-          </form>
-        </section>
-
-        <section class="panel" id="journalPanel">
-          <div class="panel-head"><h3>My learning journal</h3><span>📚</span></div>
-          <div class="upload-box">
-            <div class="upload-icon">📄</div>
-            <strong style="font-size:13px">Save your work</strong>
-            <p>Upload a photo of your notes, homework or completed assignment.</p>
-            <input type="file" id="journalFile" accept="image/*" hidden>
-            <button type="button" id="uploadButton">+ Upload a photo</button>
-            <div id="journalStatus" class="journal-entry">No work uploaded yet.</div>
-            <img id="journalPreview" class="hidden" alt="Preview of uploaded work">
-          </div>
-          <p class="journal-entry">Prototype note: uploads are previewed locally and are not automatically shared with a parent or stored in a cloud account.</p>
-        </section>
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div>
+          <div class="page-heading" id="topHeading">Welcome back!</div>
+          <div class="page-subheading" id="topSubheading">Here's your productivity overview.</div>
+        </div>
       </div>
 
-      <div>
-        <section class="panel timer-panel" id="timerPanel">
-          <div class="panel-head"><h3>Focus room</h3><span>🍅</span></div>
-          <div style="font-size:11px;color:var(--muted)">POMODORO SESSION</div>
-          <div class="timer-circle">
-            <div class="timer-time" id="timerDisplay">25:00</div>
-            <div class="timer-label" id="timerLabel">Ready to focus</div>
-          </div>
-          <div class="timer-controls">
-            <button class="timer-start" id="timerStart">▶ Start focus</button>
-            <button class="timer-reset" id="timerReset">↻ Reset</button>
-          </div>
-          <p class="timer-caption">Focus for 25 minutes, then take a 10-minute break. Stay consistent, not perfect.</p>
-        </section>
-
-        <section class="panel">
-          <div class="panel-head"><h3>Your daily progress</h3><span>📈</span></div>
-          <div class="progress-row"><span>Tasks completed</span><strong id="progressLabel">0%</strong></div>
-          <div class="track"><div class="fill" id="progressFill" style="width:0%"></div></div>
-          <div class="week" id="weekDays"></div>
-        </section>
-
-        <section class="panel hidden" id="parentPanel">
-          <div class="panel-head"><h3>Parent overview</h3><span>♙</span></div>
-          <p class="parent-note">A simple overview of the student's progress on this device.</p>
-          <div class="progress-row"><span>Tasks completed</span><strong id="parentCompleted">0</strong></div>
-          <div class="progress-row"><span>Tasks remaining</span><strong id="parentRemaining">0</strong></div>
-          <div class="progress-row"><span>Focus minutes</span><strong id="parentMinutes">0</strong></div>
-          <div class="track"><div class="fill" id="parentFill" style="width:0%"></div></div>
-          <p class="parent-note" id="parentMessage">Complete a task to see progress here.</p>
-          <p class="parent-note">This is a demonstration, not a secure parent account. Both views use the same browser data.</p>
-        </section>
+      <div class="topbar-right">
+        <div class="date-label" id="todayDate"></div>
       </div>
     </div>
-    <div class="footer">GETITDONE · Focus on progress, not perfection.</div>
-  
-<section class="panel" id="tutorPanel">
-  <h2>✦ AI Study Tutor</h2>
-  <p>Stuck on something? Let's learn it together.</p>
 
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;">
-    <button type="button" class="prompt-btn"
-      onclick="document.getElementById('tutorQuestion').value='Explain this concept step by step.'">
-      Explain a concept
-    </button>
+    <!-- STUDENT HOME -->
+    <section class="page active" id="home">
 
-    <button type="button" class="prompt-btn"
-      onclick="document.getElementById('tutorQuestion').value='Help me solve a maths problem step by step.'">
-      Maths help
-    </button>
+      <div class="hero-card">
+        <div class="hero-text">
+          <h2>Ready to make today count?</h2>
+          <p>Small steps every day lead to big achievements.</p>
+        </div>
+        <div class="hero-icon">🚀</div>
+      </div>
 
-    <button type="button" class="prompt-btn"
-      onclick="document.getElementById('tutorQuestion').value='Help me revise for a test.'">
-      Test revision
-    </button>
-  </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-number" id="homeTasks">0</div>
+          <div class="stat-label">Total tasks</div>
+        </div>
 
-  <label for="tutorQuestion">What would you like help with?</label>
+        <div class="stat-card">
+          <div class="stat-icon">✓</div>
+          <div class="stat-number" id="homeCompleted">0</div>
+          <div class="stat-label">Tasks completed</div>
+        </div>
 
-  <textarea id="tutorQuestion" rows="4"
-    maxlength="2000"
-    placeholder="Ask a question about maths, science, English..."></textarea>
+        <div class="stat-card">
+          <div class="stat-icon">⏱</div>
+          <div class="stat-number" id="homeFocus">0</div>
+          <div class="stat-label">Focus minutes</div>
+        </div>
 
-  <button type="button" id="askTutorBtn" onclick="askTutor()">
-    Ask AI Tutor
-  </button>
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-number" id="homePoints">0</div>
+          <div class="stat-label">Points earned</div>
+        </div>
+      </div>
 
-  <p id="tutorStatus" role="status"></p>
+      <div class="content-grid">
+        <div class="card">
+          <div class="section-header">
+            <h3>Today's Tasks</h3>
+            <button class="secondary-btn" onclick="showPage('tasks')">View all</button>
+          </div>
+          <div id="homeTaskList" class="task-list"></div>
+        </div>
 
-  <div id="tutorAnswer"
-    style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px;"></div>
-</section>
+        <div class="card">
+          <div class="card-title">Daily Progress</div>
+          <div class="card-subtitle">Your completed tasks today</div>
+
+          <div class="progress-row">
+            <strong id="progressText">0% completed</strong>
+            <span id="progressCount">0 / 0 tasks</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="homeProgress" style="width:0%"></div>
+          </div>
+
+          <div style="margin-top:25px">
+            <div class="card-title">Keep going!</div>
+            <div class="card-subtitle">Every completed task brings you closer to your goals.</div>
+            <button class="primary-btn" onclick="showPage('focus')">Start focusing →</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TASKS PAGE -->
+    <section class="page" id="tasks">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h3>My Tasks</h3>
+            <div class="card-subtitle">Organise your work and track your progress.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <input class="field" id="taskInput" placeholder="What do you need to get done?">
+          <select class="field" id="taskPriority" style="max-width:140px">
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <button class="primary-btn" onclick="addTask()">Add task</button>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- FOCUS TIMER PAGE -->
+    <section class="page" id="focus">
+      <div class="timer-card card">
+        <div class="card-title">Focus Room</div>
+        <div class="card-subtitle">Give your work your full attention.</div>
+
+        <div class="timer-mode" id="timerMode">FOCUS SESSION</div>
+
+        <div class="timer-display" id="timerDisplay">25:00</div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="timerProgress" style="width:100%"></div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="primary-btn" id="timerStart" onclick="startTimer()">Start</button>
+          <button class="secondary-btn" onclick="pauseTimer()">Pause</button>
+          <button class="secondary-btn" onclick="resetTimer()">Reset</button>
+        </div>
+
+        <div class="timer-settings">
+          <button class="selected" id="focusModeBtn" onclick="setTimerMode('focus')">25 min focus</button>
+          <button id="breakModeBtn" onclick="setTimerMode('break')">10 min break</button>
+        </div>
+
+        <p style="font-size:11px;color:var(--muted);margin-top:22px">
+          Complete a focus session to earn productivity points.
+        </p>
+      </div>
+    </section>
+
+    <!-- JOURNAL PAGE -->
+    <section class="page" id="journal">
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="card-title">My Study Journal</h3>
+          <div class="card-subtitle">Reflect on what you've learned today.</div>
+
+          <textarea class="field" id="journalText" placeholder="What did you work on today? What went well? What could you improve?" rows="6"></textarea>
+
+          <div style="margin-top:13px">
+            <button class="primary-btn" onclick="saveJournal()">Save reflection</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Upload your work</h3>
+          <div class="card-subtitle">Choose an image of your notes or completed work.</div>
+
+          <label class="upload-area" for="journalFile">
+            <div class="upload-icon">📁</div>
+            <strong style="font-size:13px">Upload a journal image</strong>
+            <p>Choose an image from your device.</p>
+          </label>
+
+          <input type="file" id="journalFile" accept="image/*" hidden onchange="previewJournal(event)">
+
+          <img id="journalPreview" class="journal-preview hidden" alt="Journal preview">
+
+          <p style="font-size:10px;color:var(--muted);margin-top:12px">
+            Demo version: images are previewed locally and are not uploaded to a cloud account.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 class="card-title">Your latest reflection</h3>
+        <div class="card-subtitle">Your saved study reflection appears here.</div>
+        <div id="savedJournal" class="empty-state">No reflection saved yet.</div>
+      </div>
+    </section>
+
+    <!-- REWARDS PAGE -->
+    <section class="page" id="rewards">
+      <div class="card" style="margin-bottom:20px">
+        <div class="section-header">
+          <div>
+            <h3>Your Achievements</h3>
+            <div class="card-subtitle">Earn points by completing tasks and focus sessions.</div>
+          </div>
+          <div style="font-weight:800;color:var(--purple)">⭐ <span id="rewardPoints">0</span> points</div>
+        </div>
+      </div>
+
+      <div class="reward-grid">
+        <div class="reward-card">
+          <div class="reward-icon">🌱</div>
+          <div class="reward-name">First Step</div>
+          <div class="reward-description">Complete your first task.</div>
+          <div class="reward-status" id="firstTaskStatus">LOCKED</div>
+        </div>
+
+        <div class="reward-card">
+          <div class="reward-icon">🎯</div>
+          <div class="reward-name">Focus Starter</div>
+          <div class="reward-description">Complete your first focus session.</div>
+          <div class="reward-status" id="firstFocusStatus">LOCKED</div>
+        </div>
+
+        <div class="reward-card">
+          <div class="reward-icon">🏆</div>
+          <div class="reward-name">Task Champion</div>
+          <div class="reward-description">Complete five tasks.</div>
+          <div class="reward-status" id="taskChampionStatus">LOCKED</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARENT OVERVIEW -->
+    <section class="page" id="parentHome">
+      <div class="parent-banner">
+        <h2>Parent Dashboard</h2>
+        <p>Stay informed about your student's productivity and learning habits.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-number" id="parentTasks">0</div>
+          <div class="stat-label">Total tasks</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✓</div>
+          <div class="stat-number" id="parentCompleted">0</div>
+          <div class="stat-label">Completed tasks</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⏱</div>
+          <div class="stat-number" id="parentFocus">0</div>
+          <div class="stat-label">Focus minutes</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-number" id="parentPoints">0</div>
+          <div class="stat-label">Points earned</div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="card">
+          <h3 class="card-title">Task Progress</h3>
+          <div class="card-subtitle">Overview of completed work.</div>
+
+          <div class="progress-row">
+            <strong id="parentProgressText">0% completed</strong>
+            <span id="parentProgressCount">0 / 0 tasks</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="parentProgress" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Focus Time</h3>
+          <div class="card-subtitle">Total recorded focus minutes.</div>
+          <div style="font-size:34px;font-weight:900;color:var(--purple)" id="parentFocusLarge">0 min</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS PAGE -->
+    <section class="page" id="analytics">
+      <div class="card">
+        <h3 class="card-title">Productivity Analytics</h3>
+        <div class="card-subtitle">A simple visual overview of recorded focus time.</div>
+
+        <div class="chart-placeholder" id="focusChart">
+          <div class="chart-bar" style="height:20%"></div>
+          <div class="chart-bar" style="height:40%"></div>
+          <div class="chart-bar" style="height:30%"></div>
+          <div class="chart-bar" style="height:60%"></div>
+          <div class="chart-bar" style="height:45%"></div>
+          <div class="chart-bar" style="height:75%"></div>
+          <div class="chart-bar" style="height:55%"></div>
+        </div>
+
+        <div class="chart-labels">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARENT JOURNAL PAGE -->
+    <section class="page" id="studentJournal">
+      <div class="card">
+        <h3 class="card-title">Student Journal</h3>
+        <div class="card-subtitle">View the reflection saved on this device.</div>
+        <div id="parentJournalContent" class="empty-state">No student reflection available.</div>
+      </div>
+    </section>
+
+    <!-- PARENT CONTROLS PAGE -->
+    <section class="page" id="controls">
+      <div class="card">
+        <h3 class="card-title">Parent Controls</h3>
+        <div class="card-subtitle">Manage the demo settings for this application.</div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Focus reminders</div>
+            <div class="setting-description">Show reminders to start a focus session.</div>
+          </div>
+          <input type="checkbox" class="toggle" id="focusReminders" checked>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Task completion notifications</div>
+            <div class="setting-description">Enable in-app notifications when tasks are completed.</div>
+          </div>
+          <input type="checkbox" class="toggle" id="taskNotifications" checked>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Break reminders</div>
+            <div class="setting-description">Show a reminder when a focus session ends.</div>
+          </div>
+          <input type="checkbox" class="toggle" id="breakReminders" checked>
+        </div>
+
+        <p style="font-size:11px;color:var(--muted);margin-top:18px">
+          These settings only affect this demo interface. They do not block other apps or control device usage.
+        </p>
+      </div>
+    </section>
 
   </main>
 </div>
 
+<div class="toast" id="toast"></div>
 <script>
-(function () {
-  const $ = id => document.getElementById(id);
+/* =========================================
+   GETITDONE - APPLICATION JAVASCRIPT
+========================================= */
 
-  const defaultTasks = [
-    { id: 1, title: "Finish mathematics homework", category: "School", priority: "High", done: false },
-    { id: 2, title: "Review today's science notes", category: "Revision", priority: "Medium", done: false },
-    { id: 3, title: "Read for 20 minutes", category: "Personal", priority: "Low", done: false }
-  ];
+let currentRole = "student";
 
-  let tasks = defaultTasks;
-  let focusMinutes = 0;
-  let secondsLeft = 25 * 60;
-  let timerInterval = null;
-  let running = false;
-  let mode = "focus";
-  let view = "student";
-  let distractions = 0;
+let tasks = JSON.parse(localStorage.getItem("gid_tasks") || "[]");
+let focusMinutes = Number(localStorage.getItem("gid_focusMinutes") || 0);
+let points = Number(localStorage.getItem("gid_points") || 0);
+let completedFocus = Number(localStorage.getItem("gid_completedFocus") || 0);
+let savedReflection = localStorage.getItem("gid_journal") || "";
 
-  try {
-    const saved = localStorage.getItem("gid_prototype_v1");
-    if (saved) {
-      const data = JSON.parse(saved);
-      if (Array.isArray(data.tasks)) tasks = data.tasks;
-      if (Number.isFinite(data.focusMinutes)) focusMinutes = data.focusMinutes;
-    }
-  } catch (e) {}
+let timerInterval = null;
+let timerMode = "focus";
+let timerDuration = 25 * 60;
+let timerRemaining = timerDuration;
+let timerRunning = false;
 
-  function save() {
-    try {
-      localStorage.setItem("gid_prototype_v1", JSON.stringify({
-        tasks, focusMinutes
-      }));
-    } catch (e) {}
-  }
+let journalImage = null;
 
-  function escapeHTML(text) {
-    return String(text).replace(/[&<>"']/g, char => ({
-      "&":"&amp;", "<":"&lt;", ">":"&gt;",
-      '"':"&quot;", "'":"&#39;"
-    })[char]);
-  }
 
-  function renderTasks() {
-    const list = $("taskList");
-    if (!tasks.length) {
-      list.innerHTML = '<div class="empty">No tasks yet. Add your first task below.</div>';
-    } else {
-      list.innerHTML = tasks.map(task => `
-        <div class="task ${task.done ? "done" : ""}">
-          <input class="task-check" type="checkbox" data-id="${task.id}"
-            aria-label="Complete ${escapeHTML(task.title)}" ${task.done ? "checked" : ""}>
-          <div class="task-info">
-            <div class="task-title">${escapeHTML(task.title)}</div>
-            <div class="task-meta">${escapeHTML(task.category || "Personal")}</div>
-          </div>
-          <span class="tag ${task.priority === "High" ? "high" : task.priority === "Low" ? "low" : ""}">${escapeHTML(task.priority || "Medium")}</span>
-        </div>`).join("");
-    }
-    list.querySelectorAll(".task-check").forEach(check => {
-      check.addEventListener("change", () => {
-        const task = tasks.find(t => t.id === Number(check.dataset.id));
-        if (task) task.done = check.checked;
-        save();
-        render();
-      });
-    });
-  }
+/* =========================================
+   STORAGE
+========================================= */
 
-  function render() {
-    renderTasks();
-    const completed = tasks.filter(t => t.done).length;
-    const remaining = tasks.length - completed;
-    const percent = tasks.length ? Math.round(completed / tasks.length * 100) : 0;
+function saveData() {
+  localStorage.setItem("gid_tasks", JSON.stringify(tasks));
+  localStorage.setItem("gid_focusMinutes", focusMinutes);
+  localStorage.setItem("gid_points", points);
+  localStorage.setItem("gid_completedFocus", completedFocus);
+  localStorage.setItem("gid_journal", savedReflection);
+}
 
-    $("completedStat").textContent = completed;
-    $("minutesStat").textContent = focusMinutes;
-    $("remainingStat").textContent = remaining;
-    $("progressLabel").textContent = percent + "%";
-    $("progressFill").style.width = percent + "%";
 
-    $("parentCompleted").textContent = completed;
-    $("parentRemaining").textContent = remaining;
-    $("parentMinutes").textContent = focusMinutes;
-    $("parentFill").style.width = percent + "%";
-    $("parentMessage").textContent = tasks.length
-      ? percent === 100 ? "Great work! All current tasks are complete." : "Keep going. " + remaining + " task(s) remain."
-      : "Add tasks to start tracking progress.";
+/* =========================================
+   DATE AND TOAST
+========================================= */
 
-    $("heroTitle").textContent = view === "parent" ? "Progress starts with support." : "Your goals. Your pace.";
-    $("heroText").textContent = view === "parent"
-      ? "See the student's task progress and focus time in this local prototype."
-      : "Big assignments become easier when you break them into small, manageable steps. Let's get started.";
+function updateDate() {
+  const dateElement = document.getElementById("todayDate");
 
-    $("parentPanel").classList.toggle("hidden", view !== "parent");
-    $("parentToggle").textContent = view === "parent" ? "Student view ↗" : "Parent view ↗";
-
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.view === view ||
-        (view === "tasks" && btn.dataset.view === "tasks") ||
-        (view === "focus" && btn.dataset.view === "focus") ||
-        (view === "journal" && btn.dataset.view === "journal"));
-    });
-  }
-
-  function switchView(next) {
-    view = next;
-    render();
-    const targets = {
-  student: null,
-  tasks: "tasksPanel",
-  focus: "timerPanel",
-  journal: "journalPanel",
-  parent: "parentPanel",
-  tutor: "tutorPanel"
-};
-    if (targets[next]) {
-      $(targets[next]).scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  }
-
-  document.querySelectorAll(".nav-btn").forEach(btn => {
-    btn.addEventListener("click", () => switchView(btn.dataset.view));
-  });
-
-  $("parentToggle").addEventListener("click", () => {
-    switchView(view === "parent" ? "student" : "parent");
-  });
-
-  $("sideFocus").addEventListener("click", () => switchView("focus"));
-  $("heroButton").addEventListener("click", () => switchView("focus"));
-  $("showAllTasks").addEventListener("click", () => switchView("tasks"));
-
-  $("addTaskForm").addEventListener("submit", event => {
-    event.preventDefault();
-    const input = $("taskInput");
-    const title = input.value.trim();
-    if (!title) return;
-    tasks.push({
-      id: Date.now(),
-      title,
-      category: "Personal",
-      priority: "Medium",
-      done: false
-    });
-    input.value = "";
-    save();
-    render();
-  });
-
-  function updateTimer() {
-    const mins = Math.floor(secondsLeft / 60);
-    const secs = secondsLeft % 60;
-    $("timerDisplay").textContent =
-      String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
-    $("timerLabel").textContent = running
-      ? (mode === "focus" ? "Stay focused!" : "Take a break")
-      : (mode === "focus" ? "Ready to focus" : "Break time");
-    $("timerStart").textContent = running ? "Ⅱ Pause" : "▶ " +
-      (secondsLeft === (mode === "focus" ? 1500 : 600) ? "Start " : "Resume ") +
-      (mode === "focus" ? "focus" : "break");
-  }
-
-  function stopTimer() {
-    if (timerInterval) clearInterval(timerInterval);
-    timerInterval = null;
-    running = false;
-    updateTimer();
-  }
-
-  function startTimer() {
-    if (running) {
-      stopTimer();
-      return;
-    }
-    running = true;
-    updateTimer();
-    timerInterval = setInterval(() => {
-      secondsLeft--;
-      if (mode === "focus" && secondsLeft % 60 === 0) {
-        focusMinutes++;
-        save();
-        render();
+  if (dateElement) {
+    dateElement.textContent = new Date().toLocaleDateString(
+      "en-US",
+      {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
       }
-      if (secondsLeft <= 0) {
-        if (mode === "focus") focusMinutes += 0;
-        stopTimer();
-        mode = mode === "focus" ? "break" : "focus";
-        secondsLeft = mode === "focus" ? 25 * 60 : 10 * 60;
-        updateTimer();
-        alert(mode === "break"
-          ? "Focus session complete! Time for a 10-minute break."
-          : "Break finished! Ready for another focus session?");
-        save();
-        render();
-        return;
-      }
-      updateTimer();
-    }, 1000);
-  }
-
-  $("timerStart").addEventListener("click", startTimer);
-  $("timerReset").addEventListener("click", () => {
-    stopTimer();
-    mode = "focus";
-    secondsLeft = 25 * 60;
-    updateTimer();
-  });
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && running && mode === "focus") {
-      distractions++;
-      $("focusBanner").classList.remove("hidden");
-      $("focusBanner").textContent =
-        "⚠️ One distraction detected. Stay focused! (" + distractions +
-        " detected this session.) This prototype detects tab changes but cannot lock other apps.";
-    }
-  });
-
-  $("uploadButton").addEventListener("click", () => $("journalFile").click());
-
-  $("journalFile").addEventListener("change", () => {
-    const file = $("journalFile").files[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      $("journalStatus").textContent = "Please choose an image file.";
-      return;
-    }
-    if (file.size > 8 * 1024 * 1024) {
-      $("journalStatus").textContent = "Please choose an image under 8 MB.";
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      $("journalPreview").src = reader.result;
-      $("journalPreview").classList.remove("hidden");
-      $("journalStatus").textContent = "Selected: " + file.name + ". Preview only; not uploaded to a server.";
-    };
-    reader.readAsDataURL(file);
-  });
-
-  const hour = new Date().getHours();
-  $("greeting").textContent =
-    (hour < 12 ? "Good morning!" : hour < 17 ? "Good afternoon!" : "Good evening!") + " 👋";
-
-  $("dateText").textContent = new Date().toLocaleDateString(undefined, {
-    weekday: "short", month: "short", day: "numeric"
-  });
-
-  const today = new Date();
-  const mondayOffset = (today.getDay() + 6) % 7;
-  const monday = new Date(today);
-  monday.setDate(today.getDate() - mondayOffset);
-  $("weekDays").innerHTML = ["M","T","W","T","F","S","S"].map((day, i) => {
-    const date = new Date(monday);
-    date.setDate(monday.getDate() + i);
-    const isToday = date.toDateString() === today.toDateString();
-    return `<div class="day ${isToday ? "today" : ""}">${day}<span>${date.getDate()}</span></div>`;
-  }).join("");
-
-  updateTimer();
-  render();
-})();
-
-async function askTutor() {
-  const questionBox = document.getElementById("tutorQuestion");
-  const answerBox = document.getElementById("tutorAnswer");
-  const statusBox = document.getElementById("tutorStatus");
-  const button = document.getElementById("askTutorBtn");
-
-  const question = questionBox.value.trim();
-
-  if (!question) {
-    statusBox.textContent = "Please type a question first.";
-    return;
-  }
-
-  button.disabled = true;
-  statusBox.textContent = "Thinking...";
-  answerBox.textContent = "";
-
-  try {
-   const response = await fetch("https://gidaitutor.rdcoolguy1311.workers.dev", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ question })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "The tutor couldn't answer.");
-    }
-
-    answerBox.textContent = data.answer;
-    statusBox.textContent = "Here's your explanation!";
-  } catch (error) {
-    statusBox.textContent =
-      "Couldn't connect to the AI tutor. Check the deployment and try again.";
-  } finally {
-    button.disabled = false;
+    );
   }
 }
 
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(window.toastTimeout);
+
+  window.toastTimeout = setTimeout(() => {
+    toast.style.display = "none";
+  }, 2500);
+}
+
+
+/* =========================================
+   LOGIN AND ROLE SELECTION
+========================================= */
+
+function enterApp(role) {
+  currentRole = role;
+
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+
+  const studentNav = document.getElementById("studentNav");
+  const parentNav = document.getElementById("parentNav");
+
+  if (role === "student") {
+    studentNav.classList.remove("hidden");
+    parentNav.classList.add("hidden");
+
+    document.getElementById("profileAvatar").textContent = "S";
+    document.getElementById("profileName").textContent = "Student";
+    document.getElementById("profileRole").textContent = "Student account";
+
+    showPage("home");
+
+  } else {
+    studentNav.classList.add("hidden");
+    parentNav.classList.remove("hidden");
+
+    document.getElementById("profileAvatar").textContent = "P";
+    document.getElementById("profileName").textContent = "Parent";
+    document.getElementById("profileRole").textContent = "Parent account";
+
+    showPage("parentHome");
+  }
+
+  updateDashboard();
+  updateDate();
+}
+
+function switchRole() {
+  pauseTimer();
+
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+
+  document.getElementById("sidebar").classList.remove("open");
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+const pageHeadings = {
+  home: ["Welcome back!", "Here's your productivity overview."],
+  tasks: ["My Tasks", "Plan your work and stay organised."],
+  focus: ["Focus Room", "Concentrate on one task at a time."],
+  journal: ["My Journal", "Record your learning and progress."],
+  rewards: ["Rewards", "Celebrate your achievements."],
+  parentHome: ["Parent Overview", "Monitor your student's progress."],
+  analytics: ["Analytics", "Understand productivity trends."],
+  studentJournal: ["Student Journal", "Review your student's reflections."],
+  controls: ["Parent Controls", "Manage your application settings."]
+};
+
+function showPage(pageId, button = null) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  if (!selectedPage) return;
+
+  selectedPage.classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const matchingButton = [...document.querySelectorAll(".nav-btn")]
+      .find(btn => btn.getAttribute("onclick")?.includes(`'${pageId}'`));
+
+    if (matchingButton) matchingButton.classList.add("active");
+  }
+
+  const heading = pageHeadings[pageId];
+
+  if (heading) {
+    document.getElementById("topHeading").textContent = heading[0];
+    document.getElementById("topSubheading").textContent = heading[1];
+  }
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  updateDashboard();
+}
+
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+
+/* =========================================
+   TASK MANAGEMENT
+========================================= */
+
+function addTask() {
+  const input = document.getElementById("taskInput");
+  const priority = document.getElementById("taskPriority");
+
+  const taskName = input.value.trim();
+
+  if (!taskName) {
+    showToast("Please enter a task first.");
+    return;
+  }
+
+  tasks.push({
+    id: Date.now(),
+    name: taskName,
+    priority: priority.value,
+    completed: false,
+    created: new Date().toISOString()
+  });
+
+  input.value = "";
+
+  saveData();
+  renderTasks();
+  updateDashboard();
+
+  showToast("Task added successfully!");
+}
+
+function toggleTask(taskId) {
+  const task = tasks.find(item => item.id === taskId);
+
+  if (!task) return;
+
+  task.completed = !task.completed;
+
+  if (task.completed) {
+    points += 10;
+    showToast("Task completed! +10 points ⭐");
+  } else {
+    points = Math.max(0, points - 10);
+    showToast("Task marked as incomplete.");
+  }
+
+  saveData();
+  renderTasks();
+  updateDashboard();
+}
+
+function deleteTask(taskId) {
+  tasks = tasks.filter(item => item.id !== taskId);
+
+  saveData();
+  renderTasks();
+  updateDashboard();
+
+  showToast("Task deleted.");
+}
+
+function createTaskElement(task) {
+  const item = document.createElement("div");
+
+  item.className = "task-item" + (task.completed ? " completed" : "");
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.className = "task-check";
+  checkbox.checked = task.completed;
+  checkbox.addEventListener("change", () => toggleTask(task.id));
+
+  const details = document.createElement("div");
+  details.className = "task-details";
+
+  const name = document.createElement("div");
+  name.className = "task-name";
+  name.textContent = task.name;
+
+  const meta = document.createElement("div");
+  meta.className = "task-meta";
+  meta.textContent = task.completed ? "Completed" : "Pending";
+
+  details.appendChild(name);
+  details.appendChild(meta);
+
+  const priority = document.createElement("span");
+  priority.className = "priority " + task.priority;
+  priority.textContent =
+    task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
+
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "✕";
+  deleteButton.style.background = "transparent";
+  deleteButton.style.color = "#999";
+  deleteButton.style.padding = "6px";
+  deleteButton.setAttribute("aria-label", "Delete task");
+  deleteButton.addEventListener("click", () => deleteTask(task.id));
+
+  item.appendChild(checkbox);
+  item.appendChild(details);
+  item.appendChild(priority);
+  item.appendChild(deleteButton);
+
+  return item;
+}
+
+function renderTasks() {
+  const taskList = document.getElementById("taskList");
+  const homeTaskList = document.getElementById("homeTaskList");
+
+  taskList.innerHTML = "";
+  homeTaskList.innerHTML = "";
+
+  if (tasks.length === 0) {
+    taskList.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        No tasks yet. Add your first task above!
+      </div>
+    `;
+
+    homeTaskList.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">✨</div>
+        Your task list is empty. Add a task to get started!
+      </div>
+    `;
+
+    return;
+  }
+
+  tasks.forEach(task => {
+    taskList.appendChild(createTaskElement(task));
+  });
+
+  tasks.slice(0, 4).forEach(task => {
+    homeTaskList.appendChild(createTaskElement(task));
+  });
+}
+
+
+/* =========================================
+   DASHBOARD AND PROGRESS
+========================================= */
+
+function updateDashboard() {
+  const total = tasks.length;
+  const completed = tasks.filter(task => task.completed).length;
+
+  const percentage = total === 0
+    ? 0
+    : Math.round((completed / total) * 100);
+
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
+
+  const setWidth = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.style.width = value + "%";
+  };
+
+  setText("homeTasks", total);
+  setText("homeCompleted", completed);
+  setText("homeFocus", focusMinutes);
+  setText("homePoints", points);
+
+  setText("progressText", percentage + "% completed");
+  setText("progressCount", `${completed} / ${total} tasks`);
+  setWidth("homeProgress", percentage);
+
+  setText("parentTasks", total);
+  setText("parentCompleted", completed);
+  setText("parentFocus", focusMinutes);
+  setText("parentPoints", points);
+
+  setText("parentProgressText", percentage + "% completed");
+  setText("parentProgressCount", `${completed} / ${total} tasks`);
+  setWidth("parentProgress", percentage);
+
+  setText("parentFocusLarge", focusMinutes + " min");
+  setText("rewardPoints", points);
+
+  updateRewards();
+  renderParentJournal();
+}
+
+
+/* =========================================
+   REWARDS
+========================================= */
+
+function updateRewards() {
+  const completedTasks = tasks.filter(task => task.completed).length;
+
+  const firstTask = document.getElementById("firstTaskStatus");
+  const firstFocus = document.getElementById("firstFocusStatus");
+  const champion = document.getElementById("taskChampionStatus");
+
+  if (firstTask) {
+    firstTask.textContent = completedTasks >= 1 ? "✓ UNLOCKED" : "LOCKED";
+  }
+
+  if (firstFocus) {
+    firstFocus.textContent = completedFocus >= 1 ? "✓ UNLOCKED" : "LOCKED";
+  }
+
+  if (champion) {
+    champion.textContent = completedTasks >= 5 ? "✓ UNLOCKED" : "LOCKED";
+  }
+}
+
+
+/* =========================================
+   FOCUS TIMER
+========================================= */
+
+function updateTimerDisplay() {
+  const minutes = Math.floor(timerRemaining / 60);
+  const seconds = timerRemaining % 60;
+
+  document.getElementById("timerDisplay").textContent =
+    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+  const percentage = timerDuration === 0
+    ? 0
+    : (timerRemaining / timerDuration) * 100;
+
+  document.getElementById("timerProgress").style.width =
+    percentage + "%";
+}
+
+function startTimer() {
+  if (timerRunning) return;
+
+  timerRunning = true;
+
+  document.getElementById("timerStart").textContent = "Running...";
+
+  timerInterval = setInterval(() => {
+    if (timerRemaining > 0) {
+      timerRemaining--;
+      updateTimerDisplay();
+    } else {
+      finishTimer();
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+
+  const startButton = document.getElementById("timerStart");
+
+  if (startButton) startButton.textContent = "Resume";
+}
+
+function resetTimer() {
+  pauseTimer();
+
+  timerRemaining = timerDuration;
+
+  document.getElementById("timerStart").textContent = "Start";
+
+  updateTimerDisplay();
+}
+
+function setTimerMode(mode) {
+  pauseTimer();
+
+  timerMode = mode;
+
+  if (mode === "focus") {
+    timerDuration = 25 * 60;
+
+    document.getElementById("timerMode").textContent = "FOCUS SESSION";
+
+    document.getElementById("focusModeBtn").classList.add("selected");
+    document.getElementById("breakModeBtn").classList.remove("selected");
+
+  } else {
+    timerDuration = 10 * 60;
+
+    document.getElementById("timerMode").textContent = "BREAK TIME";
+
+    document.getElementById("breakModeBtn").classList.add("selected");
+    document.getElementById("focusModeBtn").classList.remove("selected");
+  }
+
+  timerRemaining = timerDuration;
+
+  document.getElementById("timerStart").textContent = "Start";
+
+  updateTimerDisplay();
+}
+
+function finishTimer() {
+  pauseTimer();
+
+  if (timerMode === "focus") {
+    focusMinutes += 25;
+    completedFocus++;
+    points += 25;
+
+    saveData();
+    updateDashboard();
+
+    showToast("Focus session completed! +25 points ⭐");
+
+  } else {
+    showToast("Break finished. Ready to focus again?");
+  }
+
+  document.getElementById("timerStart").textContent = "Start";
+
+  timerRemaining = timerDuration;
+
+  updateTimerDisplay();
+}
+
+
+/* =========================================
+   JOURNAL
+========================================= */
+
+function saveJournal() {
+  const text = document.getElementById("journalText").value.trim();
+
+  if (!text) {
+    showToast("Write a reflection before saving.");
+    return;
+  }
+
+  savedReflection = text;
+
+  saveData();
+
+  renderSavedJournal();
+  renderParentJournal();
+
+  showToast("Reflection saved!");
+}
+
+function renderSavedJournal() {
+  const container = document.getElementById("savedJournal");
+
+  if (!savedReflection) {
+    container.textContent = "No reflection saved yet.";
+    container.className = "empty-state";
+    return;
+  }
+
+  container.className = "";
+  container.textContent = savedReflection;
+}
+
+function renderParentJournal() {
+  const container = document.getElementById("parentJournalContent");
+
+  if (!container) return;
+
+  if (!savedReflection) {
+    container.textContent = "No student reflection available.";
+    container.className = "empty-state";
+    return;
+  }
+
+  container.className = "";
+  container.textContent = savedReflection;
+}
+
+function previewJournal(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    showToast("Please select an image file.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const preview = document.getElementById("journalPreview");
+
+    preview.src = e.target.result;
+    preview.classList.remove("hidden");
+
+    journalImage = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+
+/* =========================================
+   PARENT SETTINGS
+========================================= */
+
+function setupParentSettings() {
+  const settingIds = [
+    "focusReminders",
+    "taskNotifications",
+    "breakReminders"
+  ];
+
+  settingIds.forEach(id => {
+    const setting = document.getElementById(id);
+
+    const savedValue = localStorage.getItem("gid_" + id);
+
+    if (savedValue !== null) {
+      setting.checked = savedValue === "true";
+    }
+
+    setting.addEventListener("change", () => {
+      localStorage.setItem("gid_" + id, setting.checked);
+      showToast("Setting updated.");
+    });
+  });
+}
+
+
+/* =========================================
+   INITIALISE APPLICATION
+========================================= */
+
+function initialiseApp() {
+  updateDate();
+
+  renderTasks();
+  renderSavedJournal();
+
+  updateDashboard();
+
+  updateTimerDisplay();
+
+  setupParentSettings();
+
+  document.getElementById("journalText").value = savedReflection;
+
+  // Allow Enter to add a task.
+  document.getElementById("taskInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      addTask();
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initialiseApp);
+
 </script>
+
 </body>
 </html>
