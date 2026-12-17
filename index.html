@@ -1111,38 +1111,100 @@ textarea.field { resize: vertical; min-height: 100px; }
   margin: 18px auto 0;
   border-radius: 12px;
 }
+#authForms {
+  text-align: left;
+}
+
+#authForms h3 {
+  color: var(--ink);
+  font-size: 22px;
+  margin: 25px 0 5px;
+}
+
+#authForms > p {
+  color: var(--muted);
+}
+
+#authForms .field {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0;
+}
+
+#authForms .field label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#authForms .field input,
+#authForms .field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+}
+
+#authSubmit:disabled {
+  opacity: .6;
+  cursor: wait;
+}
 </style>
 </head>
 
 <body>
 
 <!-- LOGIN / ROLE SELECTION -->
+<!-- AUTHENTICATION SCREEN -->
 <div id="loginScreen" class="login-screen">
   <div class="login-card">
     <div class="login-logo">GetIt<span>Done</span></div>
     <p>Build better habits. Stay focused. Get things done.</p>
 
-    <h3 style="margin-bottom:15px;color:var(--ink)">Choose how you want to continue</h3>
+    <div id="authForms">
+      <h3 id="authTitle">Welcome back</h3>
+      <p id="authSubtitle">Log in to your GetItDone account.</p>
 
-    <button class="role-option" onclick="enterApp('student')">
-      <span class="role-emoji">🎓</span>
-      <span>
-        <strong>I'm a Student</strong>
-        <small>Manage tasks, focus sessions and journals</small>
-      </span>
-    </button>
+      <div id="signupFields" class="hidden">
+        <div class="field">
+          <label for="authName">Full name</label>
+          <input id="authName" type="text" placeholder="Your full name" autocomplete="name">
+        </div>
 
-    <button class="role-option" onclick="enterApp('parent')">
-      <span class="role-emoji">👨‍👩‍👧</span>
-      <span>
-        <strong>I'm a Parent</strong>
-        <small>View progress and manage settings</small>
-      </span>
-    </button>
+        <div class="field">
+          <label for="authRole">Account type</label>
+          <select id="authRole">
+            <option value="student">Student</option>
+            <option value="parent">Parent</option>
+          </select>
+        </div>
+      </div>
 
-    <p style="font-size:10px;margin:20px 0 0">
-      Demo version: role selection is not secure account authentication.
-    </p>
+      <div class="field">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" placeholder="At least 8 characters" autocomplete="current-password">
+      </div>
+
+      <button class="primary-btn wide" id="authSubmit" onclick="submitAuth()">
+        Log in
+      </button>
+
+      <p id="authMessage" style="margin-top:15px;font-size:12px;line-height:1.5" aria-live="polite"></p>
+
+      <p style="margin-top:18px;font-size:12px">
+        <span id="authSwitchText">Don't have an account?</span>
+        <button type="button" onclick="toggleAuthMode()" id="authSwitchButton"
+          style="background:none;color:var(--purple);font-weight:800;padding:4px">
+          Sign up
+        </button>
+      </p>
+    </div>
   </div>
 </div>
 
@@ -1200,9 +1262,9 @@ textarea.field { resize: vertical; min-height: 100px; }
     </div>
 
     <div class="sidebar-bottom">
-      <button class="nav-btn" onclick="switchRole()">
-        <span class="nav-icon">⇄</span> Switch Role
-      </button>
+    <button class="nav-btn" onclick="switchRole()">
+  <span class="nav-icon">↪</span> Log out
+</button>
 
       <div class="profile-card">
         <div class="avatar" id="profileAvatar">S</div>
@@ -1594,11 +1656,17 @@ console.log("GetItDone Supabase client initialised:", !!supabaseClient);
 
 let currentRole = "student";
 
-let tasks = JSON.parse(localStorage.getItem("gid_tasks") || "[]");
-let focusMinutes = Number(localStorage.getItem("gid_focusMinutes") || 0);
-let points = Number(localStorage.getItem("gid_points") || 0);
-let completedFocus = Number(localStorage.getItem("gid_completedFocus") || 0);
-let savedReflection = localStorage.getItem("gid_journal") || "";
+let currentRole = "student";
+let currentUserId = null;
+let currentUserName = "";
+
+let authMode = "login";
+
+let tasks = [];
+let focusMinutes = 0;
+let points = 0;
+let completedFocus = 0;
+let savedReflection = "";
 
 let timerInterval = null;
 let timerMode = "focus";
@@ -1613,7 +1681,46 @@ let journalImage = null;
    STORAGE
 ========================================= */
 
+function getUserStorageKey(key) {
+  if (!currentUserId) return null;
+  return `gid_${currentUserId}_${key}`;
+}
+
+function loadUserData() {
+  const read = (key, fallback) => {
+    const storageKey = getUserStorageKey(key);
+    if (!storageKey) return fallback;
+
+    try {
+      const value = localStorage.getItem(storageKey);
+      return value === null ? fallback : value;
+    } catch {
+      return fallback;
+    }
+  };
+
+  try {
+    tasks = JSON.parse(read("tasks", "[]"));
+    if (!Array.isArray(tasks)) tasks = [];
+  } catch {
+    tasks = [];
+  }
+
+  focusMinutes = Number(read("focusMinutes", 0)) || 0;
+  points = Number(read("points", 0)) || 0;
+  completedFocus = Number(read("completedFocus", 0)) || 0;
+  savedReflection = read("journal", "");
+}
+
 function saveData() {
+  if (!currentUserId) return;
+
+  localStorage.setItem(getUserStorageKey("tasks"), JSON.stringify(tasks));
+  localStorage.setItem(getUserStorageKey("focusMinutes"), String(focusMinutes));
+  localStorage.setItem(getUserStorageKey("points"), String(points));
+  localStorage.setItem(getUserStorageKey("completedFocus"), String(completedFocus));
+  localStorage.setItem(getUserStorageKey("journal"), savedReflection);
+} {
   localStorage.setItem("gid_tasks", JSON.stringify(tasks));
   localStorage.setItem("gid_focusMinutes", focusMinutes);
   localStorage.setItem("gid_points", points);
@@ -1660,50 +1767,213 @@ function showToast(message) {
    LOGIN AND ROLE SELECTION
 ========================================= */
 
-function enterApp(role) {
-  currentRole = role;
+/* =========================================
+   SUPABASE AUTHENTICATION
+========================================= */
 
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
+function toggleAuthMode() {
+  authMode = authMode === "login" ? "signup" : "login";
 
-  const studentNav = document.getElementById("studentNav");
-  const parentNav = document.getElementById("parentNav");
+  const signup = authMode === "signup";
 
-  if (role === "student") {
-    studentNav.classList.remove("hidden");
-    parentNav.classList.add("hidden");
+  document.getElementById("signupFields").classList.toggle("hidden", !signup);
+  document.getElementById("authTitle").textContent =
+    signup ? "Create your account" : "Welcome back";
 
-    document.getElementById("profileAvatar").textContent = "S";
-    document.getElementById("profileName").textContent = "Student";
-    document.getElementById("profileRole").textContent = "Student account";
+  document.getElementById("authSubtitle").textContent =
+    signup ? "Join GetItDone and build better habits." : "Log in to your GetItDone account.";
 
-    showPage("home");
+  document.getElementById("authSubmit").textContent =
+    signup ? "Create account" : "Log in";
 
-  } else {
-    studentNav.classList.add("hidden");
-    parentNav.classList.remove("hidden");
+  document.getElementById("authSwitchText").textContent =
+    signup ? "Already have an account?" : "Don't have an account?";
 
-    document.getElementById("profileAvatar").textContent = "P";
-    document.getElementById("profileName").textContent = "Parent";
-    document.getElementById("profileRole").textContent = "Parent account";
+  document.getElementById("authSwitchButton").textContent =
+    signup ? "Log in" : "Sign up";
 
-    showPage("parentHome");
-  }
+  document.getElementById("authPassword").autocomplete =
+    signup ? "new-password" : "current-password";
 
-  updateDashboard();
-  updateDate();
+  document.getElementById("authMessage").textContent = "";
 }
 
-function switchRole() {
+async function submitAuth() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const message = document.getElementById("authMessage");
+  const button = document.getElementById("authSubmit");
+
+  message.textContent = "";
+
+  if (!email || !password) {
+    message.textContent = "Please enter your email and password.";
+    return;
+  }
+
+  if (authMode === "signup") {
+    const fullName = document.getElementById("authName").value.trim();
+    const role = document.getElementById("authRole").value;
+
+    if (!fullName) {
+      message.textContent = "Please enter your full name.";
+      return;
+    }
+
+    if (password.length < 8) {
+      message.textContent = "Your password must be at least 8 characters.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating account...";
+
+    try {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            role: role
+          },
+          emailRedirectTo: window.location.origin
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session && data.user) {
+        await handleAuthenticatedUser(data.user);
+      } else {
+        message.textContent =
+          "Account created! Check your email for a verification link before logging in.";
+      }
+
+    } catch (error) {
+      message.textContent = error.message || "Unable to create your account.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Create account";
+    }
+
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Logging in...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) throw error;
+
+    await handleAuthenticatedUser(data.user);
+
+  } catch (error) {
+    message.textContent = error.message || "Unable to log in.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Log in";
+  }
+}
+
+async function handleAuthenticatedUser(user) {
+  if (!user) return;
+
+  try {
+    const { data: profile, error } = await supabaseClient
+      .from("profiles")
+      .select("id, full_name, role")
+      .eq("id", user.id)
+      .single();
+
+    if (error) throw error;
+
+    if (!profile || !["student", "parent"].includes(profile.role)) {
+      throw new Error("Your account profile could not be loaded.");
+    }
+
+    currentUserId = user.id;
+    currentUserName = profile.full_name || user.email || "User";
+    currentRole = profile.role;
+
+    loadUserData();
+
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+
+    const isStudent = currentRole === "student";
+
+    document.getElementById("studentNav").classList.toggle("hidden", !isStudent);
+    document.getElementById("parentNav").classList.toggle("hidden", isStudent);
+
+    document.getElementById("profileAvatar").textContent =
+      currentUserName.charAt(0).toUpperCase();
+
+    document.getElementById("profileName").textContent = currentUserName;
+    document.getElementById("profileRole").textContent =
+      isStudent ? "Student account" : "Parent account";
+
+    // Keep the existing dashboard features working.
+    document.getElementById("journalText").value = savedReflection;
+
+    renderTasks();
+    renderSavedJournal();
+    updateDashboard();
+    updateDate();
+    updateTimerDisplay();
+    setupParentSettings();
+
+    showPage(isStudent ? "home" : "parentHome");
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+    showToast(error.message || "Could not load your account.");
+
+    await supabaseClient.auth.signOut();
+  }
+}
+
+async function switchRole() {
   pauseTimer();
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    showToast("Could not log out. Please try again.");
+    return;
+  }
+
+  currentUserId = null;
+  currentUserName = "";
+  tasks = [];
+  focusMinutes = 0;
+  points = 0;
+  completedFocus = 0;
+  savedReflection = "";
 
   document.getElementById("app").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
-
   document.getElementById("sidebar").classList.remove("open");
+
+  document.getElementById("authEmail").value = "";
+  document.getElementById("authPassword").value = "";
+  document.getElementById("authMessage").textContent = "";
+
+  authMode = "login";
+  document.getElementById("signupFields").classList.add("hidden");
+  document.getElementById("authTitle").textContent = "Welcome back";
+  document.getElementById("authSubtitle").textContent =
+    "Log in to your GetItDone account.";
+  document.getElementById("authSubmit").textContent = "Log in";
+  document.getElementById("authSwitchText").textContent = "Don't have an account?";
+  document.getElementById("authSwitchButton").textContent = "Sign up";
 }
-
-
 /* =========================================
    NAVIGATION
 ========================================= */
@@ -2175,17 +2445,24 @@ function setupParentSettings() {
 
   settingIds.forEach(id => {
     const setting = document.getElementById(id);
+    const storageKey = getUserStorageKey(id);
 
-    const savedValue = localStorage.getItem("gid_" + id);
+    if (!setting || !storageKey) return;
+
+    const savedValue = localStorage.getItem(storageKey);
 
     if (savedValue !== null) {
       setting.checked = savedValue === "true";
     }
 
+    if (setting.dataset.listenerAdded === "true") return;
+
     setting.addEventListener("change", () => {
-      localStorage.setItem("gid_" + id, setting.checked);
+      localStorage.setItem(storageKey, String(setting.checked));
       showToast("Setting updated.");
     });
+
+    setting.dataset.listenerAdded = "true";
   });
 }
 
@@ -2216,7 +2493,36 @@ function initialiseApp() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", initialiseApp);
+document.addEventListener("DOMContentLoaded", async () => {
+  initialiseApp();
+
+  // Restore an existing login session.
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error("Session error:", error);
+    return;
+  }
+
+  if (data.session?.user) {
+    await handleAuthenticatedUser(data.session.user);
+  }
+
+  // Respond to login, logout and email-verification events.
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") {
+      currentUserId = null;
+      document.getElementById("app").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    if (event === "SIGNED_IN" && session?.user && !currentUserId) {
+      setTimeout(() => {
+        handleAuthenticatedUser(session.user);
+      }, 0);
+    }
+  });
+});
 
 </script>
 
