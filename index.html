@@ -433,7 +433,7 @@ button {
 
 .hero-icon {
   font-size: 57px;
-}<style>
+}
 /* Additional layout and page styling */
 
 .hidden { display: none !important; }
@@ -1573,10 +1573,24 @@ textarea.field { resize: vertical; min-height: 100px; }
 </div>
 
 <div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 /* =========================================
    GETITDONE - APPLICATION JAVASCRIPT
 ========================================= */
+
+const SUPABASE_URL = "https://hgadgutwubndtpjkqgme.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_np-IzffviFc2D9XiqNAdzg_YXJHlRA2";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+console.log("GetItDone Supabase client initialised:", !!supabaseClient);
 
 let currentRole = "student";
 
